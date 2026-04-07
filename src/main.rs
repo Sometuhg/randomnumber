@@ -10,7 +10,6 @@ pub struct TrueRng {
 }
 
 impl TrueRng {
-    /// Create a new buffered TrueRng from /dev/urandom
     pub fn new() -> io::Result<Self> {
         let file = File::open("/dev/urandom")?;
         
@@ -22,7 +21,6 @@ impl TrueRng {
         })
     }
 
-    /// Refill the internal buffer with fresh random bytes
     fn refill(&mut self) -> io::Result<()> {
         // read() is here bcuz (returns how many bytes we actually got)
         // and not read_exact() 
@@ -46,7 +44,6 @@ impl TrueRng {
             }
         }
 
-        // Extract 4 bytes
         let bytes = [
             self.buffer[self.pos],
             self.buffer[self.pos + 1],
@@ -85,13 +82,6 @@ impl TrueRng {
 
 fn main() -> io::Result<()> {
     let mut rng = TrueRng::new()?;
-
-   // println!("Generating 20 random u32s using buffered TrueRng:\n");
-
-    for _i in 0..20 {
-       // let roll = rng.next_u32_bounded(6)? + 1;
-       // println!("Roll {:2}: {}", i + 1, roll);
-    }
 
 
     let mut counts = [0u32; 6];
