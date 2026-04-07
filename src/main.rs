@@ -29,9 +29,7 @@ impl TrueRng {
         Ok(())
     }
 
-    /// Get the next random u32 
     pub fn next_u32(&mut self) -> io::Result<u32> {
-        // If we don't have enough bytes left → refill
         if self.pos + 4 > self.valid_len {
             self.refill()?;
             
